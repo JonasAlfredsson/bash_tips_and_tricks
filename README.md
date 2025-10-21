@@ -95,6 +95,20 @@ if [ -n "${VAR-unset}" ]; then
 fi
 ```
 
+### Special Bash Variables
+Bash has some special variables that can be accessed that are really useful.
+
+#### Current Working Directory
+It is often useful to get the full path to the directory where the Bash script
+is executing. [This method][18] is good enough for most usecases, but as the
+comments point out there are infinite amount of [corner cases][19] if you want
+to be 100% sure.
+
+```bash
+SCRIPT_DIR="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+```
+
+
 ## Strings
 String manipulation is a bit of continuation of the Variables section above,
 but is different enough that it gets its own [section][15].
@@ -345,3 +359,5 @@ done < file.txt
 [15]: https://linuxize.com/post/how-to-compare-strings-in-bash/
 [16]: https://medium.com/mkdir-awesome/case-transformation-in-bash-and-posix-with-examples-acdc1e0d0bc4
 [17]: https://stackoverflow.com/a/1521498
+[18]: https://stackoverflow.com/a/246128
+[19]: https://mywiki.wooledge.org/BashFAQ/028
