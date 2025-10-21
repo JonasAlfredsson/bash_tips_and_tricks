@@ -4,7 +4,8 @@ I don't write Bash code that often, so when I need to do it I usually have to
 Google the same stuff every time because I cannot remember exactly how it should
 be done. So in order to reduce the time wasted on remembering what search term
 I used the last time I found the best guide I will just collect them here (with
-links back to the source of course).
+links back to the source of course). Sort of inspired by the much more
+comprehensive [pure bash bible][22], but more for my own personal use.
 
 I think I will keep everything in a single document so it will be easier to
 `Ctrl+F` stuff.
@@ -382,3 +383,4 @@ done < file.txt
 [19]: https://mywiki.wooledge.org/BashFAQ/028
 [20]: https://stackoverflow.com/a/67044674
 [21]: https://ijmacd.github.io/rfc3339-iso8601/
+[22]: https://github.com/dylanaraps/pure-bash-bible
