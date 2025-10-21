@@ -304,6 +304,25 @@ while read -r directory action file; do
 done < <(inotifywait -m -e moved_to --excludei '^.*?\.tmp$' "~/Downloads")
 ```
 
+### Read Lines in File
+A common thing to do is to iterate over each line in a file and do something
+based on the content. Here are [two different approaches][17], where the second
+one is the better alternative (it will not mess with leading/trailing whitespace
+and properly handle missing newlines at the end of the file).
+
+```bash
+while read line; do
+  echo "${line}"
+done < file.txt
+```
+
+```bash
+while IFS="" read -r line || [ -n "${line}" ]
+do
+  printf '%s\n' "${line}"
+done < file.txt
+```
+
 
 
 
@@ -325,3 +344,4 @@ done < <(inotifywait -m -e moved_to --excludei '^.*?\.tmp$' "~/Downloads")
 [14]: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
 [15]: https://linuxize.com/post/how-to-compare-strings-in-bash/
 [16]: https://medium.com/mkdir-awesome/case-transformation-in-bash-and-posix-with-examples-acdc1e0d0bc4
+[17]: https://stackoverflow.com/a/1521498
