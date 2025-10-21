@@ -108,6 +108,25 @@ to be 100% sure.
 SCRIPT_DIR="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 ```
 
+#### Unix Microsecond Timestamp
+Since bash 5.0 (released on 7 Jan 2019) you can use the built-in variable
+`EPOCHREALTIME` which contains the seconds since the epoch, including decimal
+places down to at least micro-second (μs) precision:
+
+```bash
+echo "${EPOCHREALTIME}" # 1761058250.3214597702
+```
+
+This might be of interest in case the `date` command (here used to create an
+[ISO 8601/RFC 3339][21] timestamp with millisecond precision) does not have the
+`%N` nanosecond argument (e.g. Alpine busybox version of `date`):
+
+```bash
+date '+%Y-%m-%dT%H:%M:%S.%3N%z' # 2025-10-21T16:55:21.160+0200
+# or
+echo "$(date '+%Y-%m-%dT%H:%M:%S'.$(echo "${EPOCHREALTIME##*.}" | cut -c -3))$(date '+%z')"
+```
+
 
 ## Strings
 String manipulation is a bit of continuation of the Variables section above,
@@ -361,3 +380,5 @@ done < file.txt
 [17]: https://stackoverflow.com/a/1521498
 [18]: https://stackoverflow.com/a/246128
 [19]: https://mywiki.wooledge.org/BashFAQ/028
+[20]: https://stackoverflow.com/a/67044674
+[21]: https://ijmacd.github.io/rfc3339-iso8601/
